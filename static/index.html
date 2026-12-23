@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Bryda Quantum Bot</title>
+<style>
+:root{--bg:#07111f;--panel:#101e31;--panel2:#0b1728;--line:#233750;--text:#edf4ff;--muted:#9eb0c8;--cyan:#48d9e8;--gold:#f6c85f;--green:#58d69a;--red:#ff7d89}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -20%,#173354 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,18px);border-bottom:1px solid var(--line);background:#07111fdd;position:sticky;top:0;backdrop-filter:blur(12px);z-index:3}
+.brand{font-weight:850;letter-spacing:.4px;font-size:19px}.brand span{color:var(--cyan)}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:34px auto;padding:0 18px}.hero{padding:25px 0 20px}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:11px}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:10px 0}.hero p{color:var(--muted);max-width:680px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:linear-gradient(150deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 15px 40px #0002}.card h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+label{display:block;color:#c6d5e8;font-size:13px;margin:12px 0 6px}select,input,textarea{width:100%;background:#071321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;outline:none}textarea{min-height:75px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.upload{border:1px dashed #47617d;border-radius:13px;padding:18px;text-align:center;background:#091626;margin-top:13px}.upload input{border:0;padding:8px}.preview{max-width:100%;max-height:260px;border-radius:10px;margin-top:10px;display:none}
+button{border:0;border-radius:11px;background:linear-gradient(100deg,#39c9df,#6ce1c4);color:#04131e;font-weight:800;padding:13px 18px;cursor:pointer;width:100%;margin-top:14px;font-size:14px}button:disabled{opacity:.55;cursor:wait}
+.result{white-space:pre-wrap;background:#071321;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:130px;color:#dce9f8;font-size:14px;margin-top:12px}.status{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}.dot.on{background:var(--green)}.newsitem{padding:13px 0;border-bottom:1px solid var(--line)}.newsitem:last-child{border:0}.newsitem a{color:var(--cyan);font-weight:700;text-decoration:none}.newsitem p{color:var(--muted);font-size:13px;margin:5px 0}.note{color:var(--muted);font-size:12px;margin-top:18px}.wide{margin-top:18px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--muted);font-size:13px}.feature b{display:block;color:var(--text);margin-bottom:4px}
+footer{max-width:1100px;margin:30px auto;padding:20px 18px 35px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.hero{padding-top:12px}header{position:static}.row{gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="brand">BRYDA <span>QUANTUM</span> BOT</div><div class="pill">EDUCATIONAL ANALYSIS · v3.0</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Market intelligence workspace</div><h1>Read the market.<br><span style="color:var(--cyan)">Think in probabilities.</span></h1><p>Upload a chart screenshot for structured technical-analysis commentary, or review forex headlines. The tool explains visible evidence; it does not execute trades or promise outcomes.</p></section>
+<div class="grid">
+<section class="card">
+<h2>AI Chart Review</h2><p class="sub">Upload a clear screenshot from MT5 or TradingView.</p>
+<div class="row"><div><label for="instrument">Instrument</label><select id="instrument"><option>XAUUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>BTCUSD</option><option>USOIL</option><option>Other</option></select></div><div><label for="timeframe">Timeframe</label><select id="timeframe"><option>5m</option><option selected>15m</option><option>30m</option><option>1h</option><option>4h</option><option>1D</option></select></div></div>
+<label for="notes">Extra context (optional)</label><textarea id="notes" placeholder="Example: price is near a previous high; looking for a liquidity sweep."></textarea>
+<div class="upload"><b>Choose chart screenshot</b><div class="sub">PNG, JPG or WEBP · maximum 8 MB</div><input id="chart" type="file" accept="image/png,image/jpeg,image/webp"><img id="preview" class="preview" alt="Chart preview"></div>
+<button id="analyze">Analyze Chart</button><div id="analysis" class="result">Your chart explanation will appear here. AI connection status is shown below.</div>
+<div class="status"><span class="dot" id="aiDot"></span><span id="aiStatus">Checking AI connection…</span></div>
+</section>
+<section class="card">
+<h2>Forex News Desk</h2><p class="sub">Recent headlines from the connected news provider.</p>
+<div class="status"><span class="dot" id="newsDot"></span><span id="newsStatus">Checking news connection…</span></div>
+<div id="news" class="result">Loading news…</div>
+<button id="refreshNews" style="background:#1d3852;color:#eaf5ff;border:1px solid #36516c">Refresh Headlines</button>
+<div class="note">News availability depends on the provider and its API plan. Always check the original source and publication time.</div>
+</section>
+</div>
+<section class="features">
+<div class="feature"><b>Evidence, not guarantees</b>Any score represents visible evidence quality, not the probability of making profit.</div>
+<div class="feature"><b>Uganda time</b>Server timestamps are UTC. Uganda uses East Africa Time (UTC+3).</div>
+<div class="feature"><b>No trade execution</b>No broker login, account access, automatic orders or money transfers are included.</div>
+</section>
+<section class="card wide"><h2>Connection & privacy</h2><p class="sub" id="connection">Checking service status…</p><p class="note">Uploaded chart images are sent to the configured AI service for analysis. Do not upload screenshots containing account numbers, names, balances or other private information. API keys must be stored only in the hosting provider's secret environment settings.</p></section>
+</main>
+<footer>© Bryda Quantum Bot · Educational market-analysis tool. Not financial advice. Markets involve risk; verify all information independently.</footer>
+<script>
+const $=id=>document.getElementById(id);
+async function status(){
+ try{const r=await fetch('/api/status');const s=await r.json();
+ $('aiDot').className='dot '+(s.ai_configured?'on':'');$('aiStatus').textContent=s.ai_configured?'AI provider connected':'AI provider not configured — chart analysis will activate after the owner adds a key.';
+ $('newsDot').className='dot '+(s.news_configured?'on':'');$('newsStatus').textContent=s.news_configured?'News provider connected':'Live news not configured.';
+ $('connection').textContent=`Bryda Quantum Bot ${s.version} is running. Trade execution: ${s.execution}.`;
+ }catch(e){$('connection').textContent='Could not reach the service status endpoint.'}
+}
+$('chart').addEventListener('change',e=>{const f=e.target.files[0];if(!f){return}if(f.size>8*1024*1024){alert('Please choose an image under 8 MB.');e.target.value='';return}const p=$('preview');p.src=URL.createObjectURL(f);p.style.display='inline-block'});
+$('analyze').addEventListener('click',async()=>{const f=$('chart').files[0];if(!f){$('analysis').textContent='Please choose a chart screenshot first.';return}
+const b=$('analyze');b.disabled=true;b.textContent='Analyzing…';$('analysis').textContent='Sending the chart for analysis…';
+const fd=new FormData();fd.append('file',f);fd.append('instrument',$('instrument').value);fd.append('timeframe',$('timeframe').value);fd.append('notes',$('notes').value);
+try{const r=await fetch('/api/analyze',{method:'POST',body:fd});const d=await r.json();$('analysis').textContent=r.ok?d.analysis:(d.detail||'Analysis failed.');}
+catch(e){$('analysis').textContent='Could not contact the server. Please try again.'}
+finally{b.disabled=false;b.textContent='Analyze Chart'}});
+async function news(){ $('news').textContent='Loading headlines…';try{const r=await fetch('/api/news');const d=await r.json();if(!d.connected){$('news').textContent=d.message;return}
+$('news').innerHTML=d.items.length?d.items.map(x=>`<div class="newsitem"><a href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.headline)}</a><p>${esc(x.source)} · ${x.datetime?new Date(x.datetime*1000).toLocaleString('en-UG',{timeZone:'Africa/Kampala'}):'Time unavailable'} EAT</p><p>${esc(x.summary||'')}</p></div>`).join(''):'No headlines returned.'}
+catch(e){$('news').textContent='News service is temporarily unavailable.'}}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(u){try{const x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:'#'}catch(e){return '#'}}
+$('refreshNews').addEventListener('click',news);status();news();
+</script>
+</body></html>
