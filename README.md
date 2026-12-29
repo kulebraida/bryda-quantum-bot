@@ -1,54 +1,22 @@
-# Bryda Quantum Bot — Version 3.0
+# Bryda Quantum Bot V5
 
-A deployable educational forex chart-review website with:
-- Mobile-friendly browser interface.
-- Chart screenshot upload (PNG/JPG/WEBP, max 8 MB).
-- Optional AI vision analysis using a server-side OpenAI API key.
-- Optional forex headlines using a Finnhub API key.
-- East Africa Time display for news timestamps.
-- No broker connection, automatic orders, account access, or execution.
+## What V5 adds
+- Gemini chart-image explanations (requires `GEMINI_API_KEY`).
+- Finnhub quote dashboard for supported symbols (requires `FINNHUB_API_KEY` and provider symbol access).
+- Seven-day economic calendar.
+- Forex headline feed and Gemini educational news-impact briefing.
+- Uganda/EAT display for supplied event and headline timestamps.
+- No broker connection, real-money execution, personalised entries, or guaranteed signals.
 
-## Important: what works before API keys are added?
-The website itself runs and can be deployed publicly. The status panel explains which services are connected. Chart analysis returns a clear setup message until `OPENAI_API_KEY` is configured. The news desk displays a clear notice until `FINNHUB_API_KEY` is configured. It does not fabricate analysis or headlines.
-
-## Deploy publicly (no coding required after setup)
-
+## Deploy update to existing Render service
 1. Download and extract this ZIP.
-2. Create a GitHub account with help from a trusted adult if needed, create a new repository, and upload the extracted project files.
-3. Create a Render account and choose **New + → Blueprint**.
-4. Connect the GitHub repository containing `render.yaml`.
-5. Render reads `render.yaml`, installs dependencies, and starts the web service.
-6. After deployment, Render provides a public `https://...onrender.com` address. Open that address in Chrome on your phone.
+2. Upload/replace the project files in the GitHub repository `kulebraida/bryda-quantum-bot` (keep `app.py`, `requirements.txt`, `render.yaml`, and `static/index.html` at repository root / correct static folder).
+3. In Render, open the existing `bryda-quantum-bot` web service and use Manual Deploy → Deploy latest commit.
+4. In Render → Environment, add:
+   - `GEMINI_API_KEY` = your Google AI Studio Gemini key
+   - `GEMINI_MODEL` = `gemini-2.5-flash`
+   - `FINNHUB_API_KEY` = your Finnhub key
+5. Save changes and redeploy. Never put API keys in GitHub, screenshots, or browser code.
 
-The first deployment may take a few minutes. Free hosting may sleep when unused and take a little time to wake up.
-
-## Turn on AI chart analysis
-1. Obtain an API key from an AI provider that supports image input and the OpenAI Python SDK/Responses API.
-2. In Render, open your service → **Environment**.
-3. Add `OPENAI_API_KEY` and, if needed, set `OPENAI_MODEL` to a model enabled for your account that supports image input.
-4. Save changes and redeploy.
-
-Never put an API key in `static/index.html`, screenshots, public messages, or a public GitHub repository. Keep it only in the host's secret environment settings. API usage may incur charges; set a spending limit and get a trusted adult to review billing before enabling paid services.
-
-## Turn on forex headlines
-1. Obtain a Finnhub API key and check its current plan/endpoint access.
-2. Add `FINNHUB_API_KEY` in Render → Environment.
-3. Save and redeploy.
-
-## Run locally
-Python 3.10+ recommended.
-
-```bash
-pip install -r requirements.txt
-uvicorn app:app --reload
-```
-
-Open `http://127.0.0.1:8000`.
-
-## Safety and limitations
-- An AI evidence-quality score is not a win probability.
-- Chart interpretation can be wrong, incomplete, or delayed.
-- News coverage depends on the provider and may omit events.
-- No entry, stop-loss, or take-profit is guaranteed.
-- The app is educational and does not place trades.
-- Do not upload images containing private account or personal information.
+## Notes
+Finnhub's free plan, symbol coverage, rate limits, and economic-calendar availability may restrict results. Some OANDA symbols may not be enabled on your plan. A connected API key does not guarantee every instrument/event is available. The app shows unavailable data rather than inventing it.
